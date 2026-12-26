@@ -1,5 +1,6 @@
 package com.jobai.jobai.controller;
 
+import com.jobai.jobai.service.ApplicationService;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
@@ -11,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.jobai.jobai.dto.CompanyResponseDTO;
 import com.jobai.jobai.entity.Company;
 import com.jobai.jobai.service.CompanyService;
 
@@ -18,45 +20,19 @@ import com.jobai.jobai.service.CompanyService;
 @RequestMapping("/api/companies")
 public class CompanyController {
 
+	private final ApplicationService applicationService;
 	private final CompanyService service;
 
-	public CompanyController(CompanyService service) {
+	public CompanyController(CompanyService service, ApplicationService applicationService) {
 		super();
 		this.service = service;
-	}
-	
-	@PostMapping
-	public ResponseEntity<Company> saveCompany(@RequestBody Company company)
-	{
-		Company saveCompany = service.saveCompany(company);
-		return ResponseEntity.ok(saveCompany);
+		this.applicationService = applicationService;
 	}
 	
 	@GetMapping
-	public ResponseEntity<List<Company>> getAllComanies()
+	public List<CompanyResponseDTO> getAllCompanies()
 	{
-	   return ResponseEntity.ok(service.getAllCompanies());
+		return service.getAllCompnies();
 	}
-	
-	@GetMapping("/{id}")
-	public ResponseEntity<Company> getCompanyById(@PathVariable Integer id)
-	{
-		return service.getCompanyById(id)
-				.map(ResponseEntity::ok)
-				.orElseGet(()-> ResponseEntity.notFound().build());
-	}
-	
-	 @DeleteMapping("/{id}")
-	    public ResponseEntity<Void> deleteCompany(
-	            @PathVariable Integer id) {
-
-	        if (service.getCompanyById(id).isEmpty()) {
-	            return ResponseEntity.notFound().build();
-	        }
-
-	        service.deleteCompany(id);
-
-	        return ResponseEntity.noContent().build();
-	    }
 	
 }

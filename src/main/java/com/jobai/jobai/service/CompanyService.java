@@ -5,6 +5,7 @@ import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
+import com.jobai.jobai.dto.CompanyResponseDTO;
 import com.jobai.jobai.entity.Company;
 import com.jobai.jobai.repository.CompanyRepository;
 
@@ -18,24 +19,22 @@ public class CompanyService {
 		this.company = company;
 	}
 	
-	
-	public Company saveCompany(Company com)
+	public List<CompanyResponseDTO> getAllCompnies()
 	{
-		return company.save(com);
+		List<Company> companyservice =  company.findAll();
+		return companyservice.stream()
+				.map(company -> new CompanyResponseDTO(
+						  company.getCompanyId(),
+						  company.getCompanyName(),
+						  company.getDescription(),
+						  company.getWebsite(),
+						  company.getIndustry(),
+						  company.getLocation(),
+						  company.getCompanySize(),
+						  company.getLogoUrl()))
+				.toList();
 	}
+	 
 	
-	public List<Company> getAllCompanies()
-	{
-		return company.findAll();
-	}
 	
-	public Optional<Company> getCompanyById(Integer id)
-	{
-		return company.findById(id);
-	}
-	
-	public void deleteCompany(Integer id)
-	{
-	 company.deleteById(id);
-	}
 }
