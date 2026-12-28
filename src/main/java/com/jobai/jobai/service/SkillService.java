@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import com.jobai.jobai.dto.SkillResponseDTO;
 import com.jobai.jobai.entity.Skill;
 import com.jobai.jobai.repository.SkillRepository;
 
@@ -17,8 +18,14 @@ public class SkillService {
 		this.repository = repository;
 	}
 	
-	public List<Skill> getAll()
+	public List<SkillResponseDTO> getAll()
 	{
-		return repository.findAll();
+		List<Skill>skill = repository.findAll();
+		
+		return skill.stream()
+				.map(skills ->new SkillResponseDTO(
+						skills.getSkillId(),
+						skills.getSkillName()))
+				.toList();
 	}
 }

@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.jobai.jobai.dto.SkillResponseDTO;
 import com.jobai.jobai.entity.Skill;
 import com.jobai.jobai.service.SkillService;
 
@@ -21,7 +22,7 @@ public class SkillController {
 	}
 	
 	@GetMapping
-	public List<Skill> getAllSkills()
+	public List<SkillResponseDTO> getAllSkills()
 	{
 		return service.getAll();
 	}
