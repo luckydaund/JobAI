@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import com.jobai.jobai.dto.RecruiterResponseDTO;
 import com.jobai.jobai.entity.Recruiter;
 import com.jobai.jobai.repository.RecruiterRepository;
 
@@ -18,8 +19,18 @@ public class RecruiterService {
 	}
 
 
-	public List<Recruiter> getAllRecruters()
+	public List<RecruiterResponseDTO> getAllRecruters()
 	{
-		return recruiter.findAll();
+		List<Recruiter> rec = recruiter.findAll();
+		return rec.stream()
+				.map(recruiter -> new RecruiterResponseDTO(
+						  recruiter.getRecruiterId(),
+	                        recruiter.getUser().getUserId(),
+	                        recruiter.getUser().getName(),
+	                        recruiter.getUser().getEmail(),
+	                        recruiter.getCompany().getCompanyId(),
+	                        recruiter.getCompany().getCompanyName(),
+	                        recruiter.getDesignation()))
+				.toList();
 	}
 }
