@@ -5,12 +5,12 @@ public class CompanyResponseDTO {
 	 private Integer companyId;
 	 private String companyName;
 	 private String description;
-	    private String website;
-	    private String industry;
-	    private String location;
-	    private String companySize;
-	    private String logoUrl;
-		public CompanyResponseDTO() {
+	 private String website;
+	 private String industry;
+	 private String location;
+	 private String companySize;
+	 private String logoUrl;
+     	public CompanyResponseDTO() {
 			super();
 		}
 		public CompanyResponseDTO(Integer companyId, String companyName, String description, String website,
