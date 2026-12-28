@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.jobai.jobai.dto.JobResponseDTO;
 import com.jobai.jobai.entity.Job;
 import com.jobai.jobai.service.JobService;
 
@@ -21,7 +22,7 @@ public class JobController {
 	}
 	 
 	@GetMapping
-	public List<Job> getAllJob()
+	public List<JobResponseDTO> getAllJob()
 	{
 		return jobService.getAllJobs();
 	}
